@@ -1,0 +1,91 @@
+/* Navegación centrada con espacio entre botones */
+.navigation {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* Estilos para los enlaces de navegación (ahora son Links de React Router) */
+.nav-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid transparent;
+  border-radius: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+  text-decoration: none; /* Remover subrayado de enlaces */
+}
+
+/* Efectos al pasar el mouse sobre los botones de navegación */
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none; /* Mantener sin subrayado en hover */
+}
+
+/* Estilos para el botón activo/seleccionado */
+.nav-button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+/* Icono dentro del botón de navegación */
+.button-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Texto del botón de navegación */
+.button-text {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Media query para tablets y dispositivos medianos */
+@media (max-width: 768px) {
+  .navigation {
+    gap: 1rem;
+  }
+  
+  .nav-button {
+    padding: 0.8rem 1.2rem;
+    min-width: 120px;
+  }
+  
+  .button-icon {
+    font-size: 1.6rem;
+  }
+  
+  .button-text {
+    font-size: 0.9rem;
+  }
+}
+
+/* Media query para móviles pequeños */
+@media (max-width: 480px) {
+  .navigation {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  
+  .nav-button {
+    width: 200px;
+    flex-direction: row;
+    gap: 1rem;
+  }
+  
+  .button-icon {
+    margin-bottom: 0;
+  }
+}
