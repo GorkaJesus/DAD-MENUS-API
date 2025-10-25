@@ -1,111 +1,112 @@
-import { useEffect, useState } from 'react';
-import { obtenerMenus } from '../../api/api';
+import { useState, useEffect } from 'react';
 import MenuItem from '../MenuItem/MenuItem';
 import './MenuList.css';
 
-// Componente principal que muestra la lista de menús según la categoría seleccionada
-export default function MenuList({ categoria, onAgregarPlato }) {
-  // Estado para almacenar la lista de menús
+function MenuList({ categoria, onAgregarPlato }) {
   const [menus, setMenus] = useState([]);
-  
-  // Estado para controlar la carga de datos
-  const [isLoading, setIsLoading] = useState(true);
-  
-  // Estado para manejar errores en la carga
+  const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
 
-  // Efecto que se ejecuta cuando cambia la categoría
+  // Debug: ver qué categoría está recibiendo
+  console.log('MenuList recibió la categoría:', categoria);
+
   useEffect(() => {
-    // Función asíncrona para cargar los datos de la API
-    async function cargarDatos() {
+    const cargarMenus = async () => {
       try {
-        // Iniciar estado de carga y limpiar errores previos
-        setIsLoading(true);
+        setCargando(true);
         setError(null);
         
-        // Construir la URL de la API según la categoría
-        const url = `https://www.themealdb.com/api/json/v1/1/filter.php?c=${categoria}`;
+        let url = '';
+        if (categoria === 'Dessert') {
+          url = 'https://www.themealdb.com/api/json/v1/1/filter.php?c=Dessert';
+          console.log('Cargando POSTRES desde:', url);
+        } else if (categoria === 'Seafood') {
+          url = 'https://www.themealdb.com/api/json/v1/1/filter.php?c=Seafood';
+          console.log('Cargando PLATOS desde:', url);
+        } else {
+          url = 'https://www.themealdb.com/api/json/v1/1/filter.php?c=Seafood';
+          console.log('Categoría desconocida, usando Seafood por defecto');
+        }
         
-        // Obtener datos de la API
-        const datos = await obtenerMenus(url);
+        const respuesta = await fetch(url);
         
-        // Descripciones predefinidas para cada categoría
-        const descripciones = {
-          'Dessert': 'Postre exquisito elaborado con ingredientes premium. Un deleite dulce que culmina cualquier comida perfectamente.',
-          'Seafood': 'Plato principal preparado con los mejores ingredientes. Una experiencia culinaria que satisface todos los sentidos.'
-        };
+        if (!respuesta.ok) {
+          throw new Error('Error al cargar los datos de la API');
+        }
         
-        // Enriquecer los datos con información adicional
-        const datosEnriquecidos = datos.map(meal => ({
-          ...meal,
-          strCategory: categoria,
-          // Generar precio aleatorio entre 15 y 40 euros
-          precio: Math.floor(Math.random() * 25) + 15,
-          descripcion: descripciones[categoria]
-        }));
+        const datos = await respuesta.json();
+        console.log('Datos recibidos de la API:', datos);
         
-        // Actualizar el estado con los datos enriquecidos
-        setMenus(datosEnriquecidos);
+        if (!datos.meals || datos.meals.length === 0) {
+          throw new Error('No se encontraron platos en esta categoría');
+        }
+        
+        const menusConPrecio = datos.meals.map(plato => {
+          const precio = Math.floor(Math.random() * 25) + 10;
+          return {
+            ...plato,
+            precio: precio,
+            categoria: categoria
+          };
+        });
+        
+        setMenus(menusConPrecio);
+        console.log('Menús procesados:', menusConPrecio.length);
+        
       } catch (err) {
-        // Manejar errores en la carga de datos
+        console.error('Error al cargar menús:', err);
         setError(err.message);
       } finally {
-        // Finalizar estado de carga sin importar el resultado
-        setIsLoading(false);
+        setCargando(false);
       }
-    }
+    };
 
-    // Llamar a la función de carga
-    cargarDatos();
-  }, [categoria]); // Dependencia: se ejecuta cuando cambia la categoría
+    cargarMenus();
+  }, [categoria]);
 
-  // Función para manejar la acción de agregar un plato
-  const handleAgregarPlato = (plato) => {
-    onAgregarPlato(`¡${plato.strMeal} añadido al carrito!`);
+  const manejarAgregarPlato = (plato) => {
+    onAgregarPlato(`Agregado: ${plato.strMeal} - ${plato.precio}€`);
   };
 
-  // Mostrar estado de carga
-  if (isLoading) {
+  if (cargando) {
     return (
-      <div className="loading-container">
+      <div className="cargando-container">
         <div className="spinner"></div>
-        <h2>Cargando {categoria === 'Dessert' ? 'postres' : 'platos principales'}...</h2>
-        <p>Preparando una experiencia culinaria excepcional</p>
+        <h2>Cargando {categoria === 'Dessert' ? 'postres' : 'platos'}...</h2>
       </div>
     );
   }
 
-  // Mostrar estado de error
   if (error) {
     return (
       <div className="error-container">
-        <div className="error-icon">⚠️</div>
         <h2>Error al cargar el menú</h2>
         <p>{error}</p>
-        <button onClick={() => window.location.reload()} className="retry-button">
+        <button onClick={() => window.location.reload()} className="boton-reintentar">
           Reintentar
         </button>
       </div>
     );
   }
 
-  // Renderizar la lista de menús
   return (
     <div className="menu-list-container">
       <div className="menu-header">
-        <h1>{categoria === 'Dessert' ? 'POSTRES' : 'PLATOS PRINCIPALES'}</h1>
-        <p>{menus.length} {menus.length === 1 ? 'especialidad' : 'especialidades'} disponibles</p>
+        <h1>{categoria === 'Dessert' ? 'POSTRES' : 'PLATOS DE MARISCOS'}</h1>
+        <p>{menus.length} platos disponibles</p>
       </div>
       
       <div className="menu-grid">
-        {menus.map(menu => (
+        {menus.map(plato => (
           <MenuItem 
-            key={menu.idMeal} 
-            meal={menu}
-            onAgregar={() => handleAgregarPlato(menu)}
+            key={plato.idMeal}
+            plato={plato}
+            onAgregar={() => manejarAgregarPlato(plato)}
           />
         ))}
       </div>
     </div>
   );
 }
+
+export default MenuList;

@@ -1,111 +1,16 @@
-/* Reset para asegurar que la aplicación ocupe toda la pantalla sin márgenes */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Configuración base para que la aplicación ocupe el 100% del viewport */
 html, body, #root {
-  height: 100% !important;
-  width: 100% !important;
-  overflow: hidden !important;
+  height: 100%;
+  width: 100%;
 }
 
-/* Contenedor principal de la aplicación */
-.App {
-  height: 100vh;
-  width: 100vw;
-  /* Fondo con gradiente azul oscuro elegante */
+body {
+  font-family: 'Arial', sans-serif;
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* Estilos para el encabezado con efecto glass (vidrio esmerilado) */
-.app-header {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 1.5rem 2rem;
-  flex-shrink: 0;
-}
-
-/* Contenido del encabezado centrado */
-.header-content {
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-/* Estilos para el logo y título principal */
-.logo h1 {
-  color: #ffffff;
-  font-size: 2.8rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  letter-spacing: 2px;
-}
-
-/* Texto descriptivo debajo del título */
-.logo p {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 1.1rem;
-  font-weight: 300;
-  letter-spacing: 1px;
-}
-
-/* Área de contenido principal que ocupa el espacio restante */
-.main-content {
-  flex: 1;
-  height: calc(100vh - 200px);
-  overflow-y: auto;
-  padding: 0;
-}
-
-/* Personalización de la barra de desplazamiento */
-.main-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-/* Fondo de la barra de desplazamiento */
-.main-content::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/* Pulgar de la barra de desplazamiento con gradiente */
-.main-content::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  border-radius: 3px;
-}
-
-/* Media query para tablets y dispositivos medianos */
-@media (max-width: 768px) {
-  .app-header {
-    padding: 1rem;
-  }
-  
-  .logo h1 {
-    font-size: 2rem;
-  }
-  
-  .logo p {
-    font-size: 0.9rem;
-  }
-  
-  .main-content {
-    height: calc(100vh - 180px);
-  }
-}
-
-/* Media query para móviles pequeños */
-@media (max-width: 480px) {
-  .logo h1 {
-    font-size: 1.6rem;
-  }
-  
-  .main-content {
-    height: calc(100vh - 220px);
-  }
+  color: white;
 }

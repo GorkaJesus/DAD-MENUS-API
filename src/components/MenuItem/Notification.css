@@ -1,44 +1,24 @@
-/* Contenedor principal de la notificación */
 .notification {
   position: fixed;
   top: 20px;
   right: 20px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  padding: 1rem 1.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  background: #4CAF50;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
   z-index: 1000;
-  /* Animaciones de entrada y salida */
-  animation: slideIn 0.3s ease, slideOut 0.3s ease 1.7s forwards;
-  border-left: 4px solid;
+  animation: slideIn 0.3s ease;
 }
 
-/* Variante de notificación para éxito */
-.notification.success {
-  border-left-color: #48bb78; /* Verde */
+.notification.exito {
+  background: #4CAF50;
 }
 
-/* Variante de notificación para error */
 .notification.error {
-  border-left-color: #f56565; /* Rojo */
+  background: #f44336;
 }
 
-/* Contenido interno de la notificación */
-.notification-message {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  font-weight: 600;
-  color: #2d3748;
-}
-
-/* Icono dentro de la notificación */
-.icon {
-  font-size: 1.2rem;
-}
-
-/* Animación de entrada deslizando desde la derecha */
 @keyframes slideIn {
   from {
     transform: translateX(100%);
@@ -47,26 +27,5 @@
   to {
     transform: translateX(0);
     opacity: 1;
-  }
-}
-
-/* Animación de salida deslizando hacia la derecha */
-@keyframes slideOut {
-  from {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-}
-
-/* Media query para dispositivos móviles */
-@media (max-width: 768px) {
-  .notification {
-    top: 10px;
-    right: 10px;
-    left: 10px; /* Ocupar todo el ancho en móviles */
   }
 }

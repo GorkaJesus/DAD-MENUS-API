@@ -1,54 +1,39 @@
 import './MenuItem.css';
 
-// Componente que representa una tarjeta individual de plato del menú
-function MenuItem({ meal, onAgregar }) {
-  
-  // Manejar el clic en el botón de agregar al carrito
-  const handleClickAgregar = (event) => {
-    event.stopPropagation(); // Prevenir propagación del evento
-    onAgregar(meal); // Llamar a la función pasada por props
-  };
-
+function MenuItem({ plato, onAgregar }) {
   return (
-    <article className="menu-item">
-      {/* Contenedor de la imagen con badges superpuestos */}
+    <div className="menu-item">
       <div className="image-container">
         <img 
-          src={meal.strMealThumb} 
-          alt={meal.strMeal}
+          src={plato.strMealThumb} 
+          alt={plato.strMeal}
           className="meal-image"
-          loading="lazy" // Carga diferida para mejor rendimiento
         />
         
-        {/* Badge que indica la categoría del plato */}
         <div className="category-badge">
-          {meal.strCategory === 'Dessert' ? 'POSTRE' : 'PLATO PRINCIPAL'}
+          {plato.categoria}
         </div>
         
-        {/* Etiqueta con el precio del plato */}
-        <div className="price-tag">{meal.precio}€</div>
+        <div className="price-tag">{plato.precio}€</div>
       </div>
       
-      {/* Contenido informativo del plato */}
       <div className="content">
-        {/* Nombre del plato */}
-        <h3 className="meal-name">{meal.strMeal}</h3>
+        <h3 className="meal-name">{plato.strMeal}</h3>
         
-        {/* Descripción del plato */}
         <p className="meal-description">
-          {meal.descripcion}
+          {plato.categoria === 'Dessert' 
+            ? 'Delicioso postre casero elaborado con los mejores ingredientes' 
+            : 'Plato de mariscos fresco y sabroso, perfectamente preparado'}
         </p>
         
-        {/* Botón para agregar al carrito */}
         <button 
           className="add-to-cart-btn"
-          onClick={handleClickAgregar}
+          onClick={() => onAgregar(plato)}
         >
-          <span className="cart-icon">🛒</span>
-          Añadir al Carrito
+          Agregar al Pedido
         </button>
       </div>
-    </article>
+    </div>
   );
 }
 
